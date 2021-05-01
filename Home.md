@@ -1,6 +1,6 @@
 Gatling Setup for Manual Scripts:
 
-Prerequisites:
+**Prerequisites:**
 First install and setup environment variables for below mentioned applications
 1.	Java (JDK 8 and above)
 2.	Maven
@@ -27,7 +27,7 @@ https://mvnrepository.com/artifact/io.gatling.highcharts/gatling-highcharts-mave
 Now you will be able to write scala script without any issue and you will get all suggestion related to scala script
 
 
-SCALA Scripts Structure:
+**SCALA Scripts Structure:**
 
 1.	Script should have package name as simulations as we’ve created in above steps.
 2.	Then we would need below mentioned imports **important for writing and executing scripts
@@ -46,7 +46,7 @@ class TestAPI extends Simulation{}
 8.	Scenario will be used to create different scenarios to test with website or web-application mentioned in base URL. In one scala script we can create multiple scenarios make sure you should use the proper syntax. Such as using ‘.’ With every keyword in the script. If you miss that dot, then script will run only till that line and then skip rest of the cases.
 9.	Setup is used to create how you would like to run performance with specified users and time and ramp up time etc. you can use below mentioned setup for testing.
 
-Open Model
+**Open Model**
 setUp(
   scn.inject(
     atOnceUsers(10)).protocols(httpProtocol)
@@ -61,7 +61,7 @@ setUp(
 7.	rampUsersPerSec(10).to(20).during(10.minutes).randomized
 8.	heavisideUsers(1000).during(20.seconds)
 
-The building blocks for profile injection the way you want are:
+**The building blocks for profile injection the way you want are:**
 
 1.	nothingFor(duration): Pause for a given duration.
 2.	atOnceUsers(nbUsers): Injects a given number of users at once.
@@ -72,7 +72,7 @@ The building blocks for profile injection the way you want are:
 7.	rampUsersPerSec(rate1) to(rate2) during(duration) randomized: Injects users from starting rate to target rate, defined in users per second, during a given duration. Users will be injected at randomized intervals.
 8.	heavisideUsers(nbUsers) during(duration): Injects a given number of users following a smooth approximation of the heaviside step function stretched to a given duration.
 
-Global Pause configuration
+**Global Pause configuration**
 The pauses can be configured on Simulation with a bunch of methods:
 
 1.	disablePauses: disable the pauses for the simulation
